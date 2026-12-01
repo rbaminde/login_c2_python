@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c2_login"
+version = "0.1.0"
+description = "Login no Portal C2 (Santander FVE) para robos: variante requests e variante browser+DLECC."
+requires-python = ">=3.9"
+dependencies = [
+    "requests>=2.31",
+    "python-dotenv>=1.0",
+    # criticos para passar o Akamai - nao afrouxar (1.48 nao evade)
+    "playwright==1.64.1",
+    "patchright==1.64.4",
+    "get_fve_token @ git+https://github.com/rbaminde/get_fve_token.git@v0.1.0",
+    # so a variante login_requests usa estes dois:
+    "beautifulsoup4>=4.12",
+    "curl_cffi>=0.7",
+]
+
+[project.optional-dependencies]
+# Linux headless: display virtual para o Chromium
+linux = ["pyvirtualdisplay>=3.0"]
+
+[tool.setuptools]
+packages = ["c2_login"]

@@ -1,0 +1,24 @@
+# c2_login - Python 3.9+ (patchright 1.64 nao roda no 3.8).
+#
+# Fora do pip:
+#   - Chromium do patchright:  python -m patchright install chromium
+#   - (so para login_requests)  Node.js no PATH - a cripto DLECC roda em Node.
+#     O login_browser NAO precisa de Node (a cripto roda no proprio navegador).
+
+# --- comum as duas variantes ---
+requests==2.32.3
+python-dotenv==1.0.1
+# Chromium "nao-detectavel" (patch de Runtime.enable): passa a Akamai no login.
+# 1.48 nao evadia; 1.64 passa. patchright precisa do playwright 1.64 junto.
+playwright==1.64.1
+patchright==1.64.4
+# OTP do 2FA por Microsoft Graph (so se NAO usar OTP manual).
+get_fve_token @ git+https://github.com/rbaminde/get_fve_token.git@v0.1.0
+
+# --- so login_requests (variante 100% requests) ---
+beautifulsoup4==4.12.3
+# TLS/JA3 de Chrome para as chamadas fora do browser
+curl_cffi==0.7.4
+
+# --- opcional (Linux headless): display virtual para o Chromium ---
+pyvirtualdisplay==3.0

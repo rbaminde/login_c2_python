@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+pw_browser/
+*.egg-info/
+build/
+dist/
